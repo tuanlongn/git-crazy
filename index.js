@@ -78,6 +78,7 @@ app.post('/users', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  console.log('Application started successfully');
 });
 
 module.exports = app;
