@@ -1,6 +1,7 @@
 const _ = require('lodash');
 
 // Data processing utilities
+// TODO: optimize performance
 class DataProcessor {
   constructor() {
     this.cache = new Map();
@@ -69,6 +70,7 @@ class DataProcessor {
   
   _calculateUserScore(user) {
     let score = 0;
+    // Base calculation logic
     
     // Base score
     score += 10;
