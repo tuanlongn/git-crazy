@@ -141,9 +141,17 @@ function validateEmail(email) {
   return emailRegex.test(email);
 }
 
+function sanitizeInput(input) {
+  if (typeof input !== 'string') {
+    return '';
+  }
+  return input.trim().replace(/[<>"'&]/g, '');
+}
+
 module.exports = {
   DataProcessor,
   formatDate,
   generateRandomId,
-  validateEmail
+  validateEmail,
+  sanitizeInput
 };
