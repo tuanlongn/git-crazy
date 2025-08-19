@@ -47,6 +47,12 @@ function calculatePermissions(user) {
 
 app.use(express.json());
 
+// Error handling middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: 'Something went wrong!' });
+});
+
 app.get('/users', (req, res) => {
   res.json(users);
 });
