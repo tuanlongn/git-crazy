@@ -82,6 +82,23 @@ app.post('/users', (req, res) => {
   res.status(201).json(newUser);
 });
 
+app.put('/users/:id', (req, res) => {
+  const userId = parseInt(req.params.id);
+  const userIndex = users.findIndex(u => u.id === userId);
+  
+  if (userIndex === -1) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+  
+  const validation = validateUser(req.body);
+  if (!validation.valid) {
+    return res.status(400).json({ error: validation.error });
+  }
+  
+  users[userIndex] = { ...users[userIndex], ...req.body };
+  res.json(users[userIndex]);
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log('Application started successfully');
